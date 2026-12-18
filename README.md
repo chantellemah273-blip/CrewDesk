@@ -14,6 +14,10 @@ The recording uses the actual UI, orchestrator and queue with scripted model rep
 
 [Watch the one-minute tour](docs/media/crewdesk.mp4) · [English captions](docs/media/crewdesk.srt)
 
+## Meet the jelly crew
+
+Pick from [14 SVG shapes](docs/media/jelly.png) when creating a bot. Give each regular teammate a shape and color, from a white whale to a cloud, clover, butterfly or droplet. The Imp with curved horns and a tail has its own purple palette. Layered highlights give them depth. Their eyes follow your pointer and typing caret. Poke one to see it react, or watch it switch between eight moods, including thinking and dancing. [Open the picker screenshot](docs/media/picker-en.png)
+
 ## CrewDesk × StageDesk
 
 **“Turn that headline into a poster. Then make a five-second opener.”**
@@ -24,7 +28,7 @@ Connect a separate **Yaojing (曜境)** studio and your bots can create and edit
 
 [15-second teaser with music (MP4)](docs/media/yaojing-preview.mp4) · [How the integration works](docs/STUDIO.md) · [Bridge source](server/minimax-bridge.ts)
 
-**[StageDesk (Yaojing)](https://github.com/chantellemah273-blip/StageDesk) is available separately.** This repository includes CrewDesk and the bridge. The studio, ComfyUI and model weights are separate. The preview uses a mock gateway and pre-rendered artwork. No image or video generation model ran during recording.
+**[StageDesk (Yaojing)](https://github.com/chantellemah273-blip/StageDesk) is open source and deployed separately.** This repository includes CrewDesk and the bridge. The studio, ComfyUI and model weights are separate. The preview uses a mock gateway and pre-rendered artwork. No image or video generation model ran during recording.
 
 ## Setup
 
@@ -61,7 +65,7 @@ With the local server running, open another terminal at the repository root and 
 | `/subtitles Show “Lights down” on frames [23,48) and “Stars out” on [48,84).` | Does the first SRT cue start at 00:00:00,958? |
 | `/sourcecheck Which claims does this test log support?` | Does each claim point to a specific record? |
 
-Ordinary bots see a short catalog and can call `LoadSkill` for the full recipe, by default up to two per turn. The isolated role with internal ID `writer` is excluded. [Read the recipes](examples/skills.json) or trace a chat through the [orchestrator](server/orchestrator.ts), [queue tests](server/orchestrator.test.ts) and [installation tests](server/release.test.ts).
+Beyond `/shotlist`, `/subtitles` and `/sourcecheck`, add your own workflow via the office API (`PUT /api/team/skills/:id` with `name`, `description` and `body`). Send `If-None-Match: *` to avoid overwriting a recipe. Ordinary bots see a short catalog and can call `LoadSkill` for the full recipe, by default up to two per turn. The isolated role with internal ID `writer` is excluded. [Read the recipes](examples/skills.json) or trace a chat through the [orchestrator](server/orchestrator.ts), [queue tests](server/orchestrator.test.ts) and [installation tests](server/release.test.ts).
 
 ## Credits
 

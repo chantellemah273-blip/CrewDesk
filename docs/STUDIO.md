@@ -34,7 +34,7 @@ MINIMAX_STUDIO_URL=http://127.0.0.1:3310
 
 ## Preview Notes
 
-The "Rooftop Movie Night" in the preview is a fictional project. The untextured 3D scene comes from Yaojing's 3D previsualization, and the poster and five-second animation were generated programmatically. The demo uses scripted replies and a mock gateway with real CrewDesk result cards. no image or video generation models were used. This preview only demonstrates the workflow. Specific VRAM, driver, model, and licensing requirements will be documented separately when the workbench is released.
+The "Rooftop Movie Night" in the preview is a fictional project. The untextured 3D scene comes from Yaojing's 3D previsualization, and the poster and five-second animation were generated programmatically. The demo uses scripted replies and a mock gateway with real CrewDesk result cards. No image or video generation models were used. This preview only demonstrates the workflow. See the [StageDesk model guide](https://github.com/chantellemah273-blip/StageDesk/blob/main/docs/MODEL-RECIPES.md) for setup and check the license of each weight.
 
 [Bridge implementation](../server/minimax-bridge.ts) · [Integration regression tests](../server/minimax-bridge.test.ts) · [Result card](../client/src/components/RenderCard.tsx)
 

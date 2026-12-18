@@ -32,7 +32,7 @@ MINIMAX_STUDIO_URL=http://127.0.0.1:3310
 
 ## 预告说明
 
-预告里的「天台电影夜」是虚构项目。白模来自曜境的 3D 预演，海报与五秒动画由程序绘制。示例通过模拟的模型和网关接口送进真实的 CrewDesk 制作卡，未使用图像或视频生成模型。这段预告只展示操作流程。具体显存、驱动、模型与许可要求将在工作台发布时单独说明。
+预告里的「天台电影夜」是虚构项目。白模来自曜境的 3D 预演，海报与五秒动画由程序绘制。示例通过模拟的模型和网关接口送进真实的 CrewDesk 制作卡，未使用图像或视频生成模型。这段预告只展示操作流程。请查阅 [StageDesk 模型接入指南](https://github.com/chantellemah273-blip/StageDesk/blob/main/docs/MODEL-RECIPES.zh.md)，并逐项核对权重许可。
 
 [桥接实现](../server/minimax-bridge.ts) · [联动回归测试](../server/minimax-bridge.test.ts) · [成品卡片](../client/src/components/RenderCard.tsx)
 

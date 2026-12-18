@@ -1,6 +1,6 @@
 # CrewDesk · 一个人的 AI 办公室
 
-[English](README.md) · [英文联动预告 · 15 秒 MP4](docs/media/yaojing-preview.mp4) · [快速开始](#快速开始) · [配置模型](docs/CONFIGURATION.zh.md) · [语音](docs/VOICE-CALL.zh.md) · [手机访问](docs/REMOTE-ACCESS.zh.md) · [做图与视频](#下一站让它把海报和片头也做了)
+[English](README.md) · [英文联动预告 · 15 秒 MP4](docs/media/yaojing-preview.mp4) · [快速开始](#快速开始) · [配置模型](docs/CONFIGURATION.zh.md) · [语音](docs/VOICE-CALL.zh.md) · [手机访问](docs/REMOTE-ACCESS.zh.md) · [做图与视频](#接入-stagedesk)
 
 从 [OpenGrokBot](https://github.com/Z4YT0N/OpenGrokBot) 出发，我做了一个能随时插话的多 Bot 办公室。接上 [StageDesk 无限画布](https://github.com/chantellemah273-blip/StageDesk)，还可以把聊天里的剧本交给 AI 导演。CrewDesk 是独立项目，与 xAI 无官方关联。
 
@@ -11,6 +11,10 @@
 ![在 CrewDesk 私聊里派活给文案，中途追问、追加群邀请，随后收到两份结果](docs/media/work.gif)
 
 <sub>真实界面，示例团队和脚本化模型回复。派活、前台插话、排队和回传均经过应用本身。演示经过剪辑，速度随模型和网络而变。[查看静态截图](docs/media/bot-done.png)</sub>
+
+## 给每个同事选一张果冻脸
+
+新建 Bot 时有 [14 种 SVG 造型](docs/media/jelly.png)。普通成员可分别选造型和配色，白鲸、云朵、四叶草、蝴蝶、水滴都能选。带弯角和尾巴的小恶魔有专属紫晶配色。分层高光让果冻有立体感，眼神跟着鼠标和输入光标走，戳一戳会回应，还有思考、跳舞等 8 种表情状态。[查看选择器](docs/media/picker-en.png)
 
 ## 先试一场天台电影夜
 
@@ -40,7 +44,7 @@
 - `/subtitles 第 23 到 48 帧显示“银幕亮起”，第 48 到 84 帧显示“星星入座”。`
 - `/sourcecheck 从这份测试记录中找出可以公开的结论。`
 
-普通 Bot 先看简短目录，需要时通过 `LoadSkill` 读取正文，默认每轮最多两份。内部 ID 为 `writer` 的隔离角色除外。[读编排与回归测试](CONTRIBUTING.zh.md)
+除了 `/shotlist`、`/subtitles` 和 `/sourcecheck`，还可以通过办公室 API `PUT /api/team/skills/:id` 添加自己的工作流，提交 `name`、`description` 和 `body`，带上 `If-None-Match: *` 可防覆盖。普通 Bot 先看简短目录，需要时通过 `LoadSkill` 读取正文，默认每轮最多两份。内部 ID 为 `writer` 的隔离角色除外。[读编排与回归测试](CONTRIBUTING.zh.md)
 
 ## 快速开始
 
@@ -94,13 +98,11 @@ npm run verify     # 类型检查、回归测试、生产构建
 
 CrewDesk 基于 [Z4YT0N/OpenGrokBot](https://github.com/Z4YT0N/OpenGrokBot) 开发，感谢 Mahmoud Amr（FortuneCode）。代码采用 [MIT 许可](LICENSE)。界面使用的站酷小薇字体子集遵循 [SIL OFL 1.1](client/src/fonts/OFL-ZCOOL-XiaoWei.txt)。本项目独立开发，与模型服务商无官方关联。
 
-## 下一站，让它把海报和片头也做了
+## 接入 StageDesk
 
 > 「就用‘银幕亮起，星星入座’这句。做一张天台海报，再拍个 5 秒片头，灯串一盏盏亮起来。」
 
 **接上「曜境」本地无限画布，Bot 就能自己做图、改图、做视频，做完把成品发回聊天。** 你可以在聊天里看进度，也可以打开对应画布，查看参考图、镜头和制作节点。复杂镜头还能先用 3D 白模排站位、试运镜。
-
-从 [OpenGrokBot](https://github.com/Z4YT0N/OpenGrokBot) 出发，我做了一个能随时插话的多 Bot 办公室。接上 [StageDesk 无限画布](https://github.com/chantellemah273-blip/StageDesk)，还可以把聊天里的剧本交给 AI 导演。CrewDesk 是独立项目，与 xAI 无官方关联。
 
 ![CrewDesk 与曜境的联动预告。示例项目展示从聊天需求到 3D 舞台和画布节点的过程](docs/media/studio-preview.gif)
 
