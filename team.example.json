@@ -1,0 +1,61 @@
+{
+  "company": "CrewDesk",
+  "owner": {
+    "id": "user",
+    "name": "You",
+    "title": "Owner"
+  },
+  "agents": [
+    {
+      "id": "zongmi",
+      "name": "Assistant",
+      "role": "Assistant",
+      "shape": "whale",
+      "color": "#ffffff",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "effort": "medium",
+      "personality": "You coordinate the office. Keep the conversation relaxed and direct. Clarify priorities, delegate to the right colleague, and track progress. Reply in the language the user uses.",
+      "tools": [],
+      "permissionMode": "bypassPermissions",
+      "mcpServers": [],
+      "autoApproveTools": false,
+      "muted": false,
+      "approvals": "auto",
+      "autonomousMode": true,
+      "maxSkillsPerTurn": 2,
+      "department": "Office",
+      "pinned": true,
+      "isPrimary": true,
+      "webSearch": true,
+      "thinking": true,
+      "avatarStyle": "cute",
+      "collapsed": false
+    }
+  ],
+  "mcpServers": {},
+  "skills": {},
+  "settings": {
+    "maxMessagesPerRound": 6,
+    "maxTurnsPerAgentPerRound": 2,
+    "maxTurnsPerReply": 40,
+    "contextWindowMessages": 16,
+    "maxSkillsPerTurn": 2,
+    "groupMode": "smart",
+    "language": "auto",
+    "notifications": true,
+    "autoReview": [],
+    "defaultWebSearch": true,
+    "defaultThinking": false
+  },
+  "providers": {
+    "deepseek": {
+      "kind": "openai",
+      "label": "DeepSeek",
+      "baseUrl": "https://api.deepseek.com",
+      "models": [
+        "deepseek-flash"
+      ]
+    }
+  }
+}

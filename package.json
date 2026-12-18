@@ -1,0 +1,51 @@
+{
+  "name": "crewdesk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A personal AI office. Ask for progress while your agents keep working, delegate in chat and follow up by voice.",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c blue,magenta \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "node --watch --import tsx server/index.ts",
+    "dev:client": "vite",
+    "build": "tsc -p tsconfig.server.json && tsc -p tsconfig.client.json --noEmit && vite build",
+    "start": "node dist/server/index.js",
+    "typecheck": "tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.client.json --noEmit",
+    "verify": "npm run typecheck && npm test && npm run build",
+    "skills:examples": "node scripts/install-example-skills.mjs",
+    "test": "tsc -p tsconfig.server.json && node --test \"dist/server/*.test.js\" \"scripts/*.test.mjs\"",
+    "desktop": "node desktop/launch.cjs"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^4.5.0",
+    "concurrently": "^9.1.2",
+    "electron": "^45.8.1",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.4.6"
+  },
+  "main": "desktop/main.cjs",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chantellemah273-blip/CrewDesk"
+  },
+  "homepage": "https://github.com/chantellemah273-blip/CrewDesk",
+  "optionalDependencies": {
+    "sherpa-onnx-node": "^2.0.3"
+  }
+}

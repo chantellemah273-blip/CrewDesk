@@ -1,0 +1,35 @@
+const paths = {
+  sidebar: 'M4 4h16v16H4zM10 4v16',
+  back: 'm14 5-7 7 7 7',
+  mic: 'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0V5zm-4 6a7 7 0 0 0 14 0m-7 7v3',
+  broom: 'M3 20h18m-14-4 8-8 4 4-8 8H7v-4z',
+  crown: 'M4 18h16l1-10-5 4-4-6-4 6-5-4 1 10z',
+  pin: 'M12 16v6M9 4h6l1 6 3 2v3H5v-3l3-2 1-6z',
+  folder: 'M4 7h6l2 2h8v10H4z',
+  edit: 'M4 20h4L19 9l-4-4L4 16z',
+  hide: 'M3 3l18 18M4 12s3-6 8-6 8 6 8 6-3 6-8 6-8-6-8-6z',
+  trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',
+  canvas: 'M4 5h16v14H4zM9 12h6m-3-3v6',
+  search: 'M15 15l4 4M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z',
+  plus: 'M12 5v14M5 12h14',
+  group: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0zm5-3.87a4 4 0 0 1 0 7.74',
+  grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 14v6m-3-3h6',
+  clock: 'M12 7v5l3 2m6-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
+  share: 'M12 15V3m-4 4 4-4 4 4M5 12v8h14v-8',
+  info: 'M12 11v5m0-8v.2m9 3.8a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
+  globe: 'M3 12h18m-9-9a15 15 0 0 1 0 18m0-18a15 15 0 0 0 0 18m9-9a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
+  chevron: 'm8 10 4 4 4-4',
+  next: 'm9 6 6 6-6 6',
+  check: 'm5 12 4 4L19 6',
+  more: 'M5 12h.1m6.9 0h.1m6.9 0h.1',
+  attachment: 'm8 13 6.6-6.6a2 2 0 0 1 2.8 2.8l-7.1 7.1a3.5 3.5 0 0 1-5-5l7.5-7.5a5 5 0 0 1 7.1 7.1l-7.5 7.5',
+  send: 'M12 19V5m-6 6 6-6 6 6',
+  close: 'm6 6 12 12M18 6 6 18',
+  menu: 'M4 6h16M4 12h16M4 18h16',
+  image: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4m-5-7h.1',
+  spark: 'M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z',
+} as const
+
+export function Icon({ name, size = 18 }: { name: keyof typeof paths; size?: number }) {
+  return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={name === 'more' ? 2.8 : 1.65} strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]} /></svg>
+}

@@ -1,0 +1,41 @@
+name: Bug report
+description: Report a reproducible problem in CrewDesk
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional data. Omit credentials, cookies, conversations, full logs, local paths and domains. For security concerns see SECURITY.md.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Start in a clean test office. Include expected and actual behavior.
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where did this happen?
+      options:
+        - Browser
+        - Windows Windows launcher
+        - Electron Electron desktop
+        - Phone or tablet
+        - Voice call
+        - Remote access
+        - Connected media studio
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Node.js, browser, commit and model. Never include API keys.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Redacted error or screenshot
+      description: Include only relevant lines. Hide paths, addresses, chats and credentials.

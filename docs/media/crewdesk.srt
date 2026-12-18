@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:04,000
+Give your crew a face.
+
+2
+00:00:04,000 --> 00:00:11,000
+Ask Assistant to get a headline from Writer.
+
+3
+00:00:11,000 --> 00:00:18,000
+While Writer works, ask for an update.
+
+4
+00:00:18,000 --> 00:00:26,000
+Add a Friday invite in the same chat.
+
+5
+00:00:26,000 --> 00:00:33,000
+First the headline. Then the invitation.
+
+6
+00:00:33,000 --> 00:00:39,000
+Open the handoff to see what Writer said.
+
+7
+00:00:39,000 --> 00:00:45,000
+Same office, smaller screen.
+
+8
+00:00:45,000 --> 00:00:47,500
+Make a poster and a five-second opener.
+
+9
+00:00:47,500 --> 00:00:50,000
+Connect Yaojing for images and video.
+
+10
+00:00:50,000 --> 00:00:55,000
+Pre-rendered 3D sample.
+
+11
+00:00:55,000 --> 00:00:58,000
+Both files come back to chat.
+
+12
+00:00:58,000 --> 00:01:00,000
+Yaojing is planned as a separate release.

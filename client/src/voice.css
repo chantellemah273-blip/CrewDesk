@@ -1,0 +1,347 @@
+.voice-avatar {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+  isolation: isolate;
+  flex: none;
+}
+
+.voice-avatar-head {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.voice-avatar[data-voice-phase] .voice-avatar-head::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.30), transparent 72%);
+  filter: blur(8px);
+  pointer-events: none;
+  transition: transform .1s ease-out;
+}
+
+.voice-avatar[data-voice-phase='connecting'] .voice-avatar-head::before {
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.34), transparent 72%);
+}
+
+.voice-avatar[data-voice-phase='waiting'] .voice-avatar-head::before {
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.34), transparent 72%);
+}
+
+.voice-avatar[data-voice-phase='speaking'] .voice-avatar-head::before {
+  background: radial-gradient(circle, color-mix(in srgb, var(--voice-wave-color, #60a5fa) 55%, transparent), transparent 72%);
+  transform: scale(calc(1 + var(--voice-energy, 0.15) * 0.38));
+}
+
+/* ---------- Phone Badge on Bot Head ---------- */
+.voice-phone-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  border: 2.5px solid var(--bg-sidebar, #0e0e0f);
+  background: linear-gradient(145deg, #34d399, #059669);
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.45);
+  color: #fff;
+  pointer-events: none;
+}
+
+.voice-phone-badge.is-sm {
+  width: 19px;
+  height: 19px;
+  top: -2px;
+  right: -2px;
+  border-width: 2px;
+}
+
+.voice-phone-badge svg {
+  width: 58%;
+  height: 58%;
+  display: block;
+}
+
+.voice-phone-badge[data-voice-phase='connecting'] {
+  background: linear-gradient(145deg, #60a5fa, #2563eb);
+  box-shadow: 0 2px 10px rgba(59, 130, 246, 0.5);
+  animation: voice-phone-ring .85s ease-in-out infinite;
+}
+
+@keyframes voice-phone-ring {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  20% { transform: rotate(-16deg) scale(1.08); }
+  40% { transform: rotate(14deg) scale(1.08); }
+  60% { transform: rotate(-10deg) scale(1.04); }
+  80% { transform: rotate(8deg) scale(1.02); }
+}
+
+/* ---------- Sidebar Floating Cloud Status Bubble ---------- */
+.voice-cloud-bubble {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #16181f;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.voice-cloud-bubble.is-pinned {
+  position: absolute;
+  top: -12px;
+  right: -18px;
+  z-index: 5;
+  padding: 3px 9px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.36), inset 0 1px 0 #ffffff;
+  animation: voice-cloud-bob 2.2s ease-in-out infinite;
+}
+
+.voice-cloud-bubble.is-pinned::before,
+.voice-cloud-bubble.is-pinned::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.voice-cloud-bubble.is-pinned::before {
+  width: 6px;
+  height: 6px;
+  bottom: -4px;
+  left: 12px;
+}
+
+.voice-cloud-bubble.is-pinned::after {
+  width: 4px;
+  height: 4px;
+  bottom: -8px;
+  left: 8px;
+}
+
+.voice-cloud-bubble.is-row {
+  padding: 2px 8px;
+  margin-top: 2px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+@keyframes voice-cloud-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+
+/* ---------- Floating Sidebar Clouds ---------- */
+.sidebar-bubble-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 41;
+  pointer-events: none;
+}
+
+.sidebar-cloud-float {
+  position: fixed;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 13px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.97);
+  color: #14161e;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), inset 0 1px 0 #ffffff;
+  transform-origin: bottom left;
+  animation: sidebar-cloud-life 5s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+.sidebar-cloud-float:hover {
+  background: #ffffff;
+}
+
+.sidebar-cloud-float.is-error {
+  background: #fff1f2;
+  color: #be123c;
+  box-shadow: 0 8px 24px rgba(190, 18, 60, 0.25), inset 0 1px 0 #ffffff;
+}
+
+.sidebar-cloud-float::before,
+.sidebar-cloud-float::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: inherit;
+  pointer-events: none;
+}
+
+.sidebar-cloud-float::before {
+  width: 8px;
+  height: 8px;
+  left: 9px;
+  bottom: -5px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+.sidebar-cloud-float::after {
+  width: 5px;
+  height: 5px;
+  left: 3px;
+  bottom: -9px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes sidebar-cloud-life {
+  0% { opacity: 0; transform: translate(-4px, 6px) scale(.62); }
+  7% { opacity: 1; transform: translate(0, -2px) scale(1.06); }
+  12% { opacity: 1; transform: translate(0, 0) scale(1); }
+  50% { opacity: 1; transform: translate(0, -2.5px) scale(1); }
+  88% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(2px, -6px) scale(.92); }
+}
+
+.sidebar-cloud-float.is-voice {
+  --voice-cloud-accent: #60a5fa;
+  gap: 7px;
+  animation: sidebar-voice-enter .24s ease-out both, voice-cloud-bob 2.8s .24s ease-in-out infinite;
+}
+
+.sidebar-cloud-float.is-voice::before { left: -4px; bottom: 6px; }
+.sidebar-cloud-float.is-voice::after { left: -9px; bottom: 3px; }
+.sidebar-cloud-float.is-voice[data-voice-phase='listening'] { --voice-cloud-accent: #10b981; }
+.sidebar-cloud-float.is-voice[data-voice-phase='waiting'] { --voice-cloud-accent: #a78bfa; }
+.sidebar-cloud-float.is-voice[data-voice-phase='speaking'] { --voice-cloud-accent: #f59e0b; }
+
+.sidebar-cloud-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--voice-cloud-accent);
+  box-shadow: 0 0 6px var(--voice-cloud-accent);
+}
+
+.sidebar-cloud-float[data-voice-phase='waiting'] .sidebar-cloud-dot {
+  animation: sidebar-voice-pulse 1.6s ease-in-out infinite;
+}
+
+.sidebar-cloud-float[data-voice-phase='speaking'] .sidebar-cloud-dot {
+  animation: sidebar-voice-pulse .7s ease-in-out infinite;
+}
+
+@keyframes sidebar-voice-enter {
+  from { opacity: 0; scale: .9; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes sidebar-voice-pulse {
+  50% { opacity: .6; transform: scale(1.18); }
+}
+
+/* ---------- Chat Header 5-Bar Soundwave Underneath ---------- */
+.voice-wave {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 13px;
+  padding: 0 4px;
+}
+
+.voice-wave i {
+  display: block;
+  width: 3px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--voice-wave-color, #69ACEF);
+  transition: height .08s ease-out, opacity .16s ease;
+}
+
+.voice-avatar[data-voice-phase='connecting'] .voice-wave i {
+  background: #60a5fa;
+  animation: voice-wave-wait 1.1s ease-in-out infinite;
+  opacity: .68;
+}
+.voice-avatar[data-voice-phase='connecting'] .voice-wave i:nth-child(2) { animation-delay: .14s; }
+.voice-avatar[data-voice-phase='connecting'] .voice-wave i:nth-child(3) { animation-delay: .28s; }
+.voice-avatar[data-voice-phase='connecting'] .voice-wave i:nth-child(4) { animation-delay: .42s; }
+.voice-avatar[data-voice-phase='connecting'] .voice-wave i:nth-child(5) { animation-delay: .56s; }
+
+.voice-avatar[data-voice-phase='listening'] .voice-wave i {
+  background: #34d399;
+  animation: voice-wave-listen 1.4s ease-in-out infinite;
+}
+.voice-avatar[data-voice-phase='listening'] .voice-wave i:nth-child(2),
+.voice-avatar[data-voice-phase='listening'] .voice-wave i:nth-child(4) { animation-delay: .18s; }
+.voice-avatar[data-voice-phase='listening'] .voice-wave i:nth-child(3) { animation-delay: .36s; }
+
+.voice-avatar[data-voice-phase='waiting'] .voice-wave i {
+  background: #a78bfa;
+  animation: voice-wave-think .9s ease-in-out infinite;
+}
+.voice-avatar[data-voice-phase='waiting'] .voice-wave i:nth-child(2),
+.voice-avatar[data-voice-phase='waiting'] .voice-wave i:nth-child(4) { animation-delay: .18s; }
+.voice-avatar[data-voice-phase='waiting'] .voice-wave i:nth-child(3) { animation-delay: .36s; }
+
+.voice-avatar[data-voice-phase='speaking'] .voice-wave i:nth-child(1) { height: calc(4px + var(--voice-energy, .35) * 6px); }
+.voice-avatar[data-voice-phase='speaking'] .voice-wave i:nth-child(2) { height: calc(5px + var(--voice-energy, .35) * 9px); }
+.voice-avatar[data-voice-phase='speaking'] .voice-wave i:nth-child(3) { height: calc(6px + var(--voice-energy, .35) * 11px); }
+.voice-avatar[data-voice-phase='speaking'] .voice-wave i:nth-child(4) { height: calc(5px + var(--voice-energy, .35) * 8px); }
+.voice-avatar[data-voice-phase='speaking'] .voice-wave i:nth-child(5) { height: calc(4px + var(--voice-energy, .35) * 6px); }
+
+@keyframes voice-wave-wait {
+  0%, 100% { height: 4px; opacity: .45; }
+  50% { height: 9px; opacity: .95; }
+}
+@keyframes voice-wave-listen {
+  0%, 100% { height: 4px; opacity: .65; }
+  50% { height: 8px; opacity: 1; }
+}
+@keyframes voice-wave-think {
+  0%, 100% { height: 4px; opacity: .5; }
+  50% { height: 10px; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-phone-badge,
+  .voice-cloud-bubble.is-pinned,
+  .voice-wave i,
+  .sidebar-cloud-float,
+  .sidebar-cloud-dot {
+    animation: none !important;
+  }
+  .voice-avatar[data-voice-phase='speaking'] .voice-wave i {
+    height: 7px;
+  }
+}
+
+.bot-relay.voice-entry { flex-wrap: nowrap; }
+.voice-receipt {
+  display: grid;
+  gap: 5px;
+  justify-items: start;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border, #ffffff22);
+}
+.voice-tone select { margin-inline-start: auto; }
+.voice-routine-focus { outline: 1px solid currentColor; outline-offset: -2px; }
