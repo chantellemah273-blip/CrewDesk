@@ -2,6 +2,8 @@
 
 [English](README.md) · [英文联动预告 · 15 秒 MP4](docs/media/yaojing-preview.mp4) · [快速开始](#快速开始) · [配置模型](docs/CONFIGURATION.zh.md) · [语音](docs/VOICE-CALL.zh.md) · [手机访问](docs/REMOTE-ACCESS.zh.md) · [做图与视频](#下一站让它把海报和片头也做了)
 
+从 [OpenGrokBot](https://github.com/Z4YT0N/OpenGrokBot) 出发，我做了一个能随时插话的多 Bot 办公室。接上 [StageDesk 无限画布](https://github.com/chantellemah273-blip/StageDesk)，还可以把聊天里的剧本交给 AI 导演。CrewDesk 是独立项目，与 xAI 无官方关联。
+
 ![CrewDesk 的果冻团队。你随时插话，它接着干活。](docs/media/banner-cn.png)
 
 **你不用等 AI 写完，才能说下一句。** 在同一个私聊里，让总秘把工作交给文案。趁它还在写，问一句进度，再补一句新要求。你能看到谁接了活，标题和邀请也会先后回到这里。
@@ -98,6 +100,8 @@ CrewDesk 基于 [Z4YT0N/OpenGrokBot](https://github.com/Z4YT0N/OpenGrokBot) 开�
 
 **接上「曜境」本地无限画布，Bot 就能自己做图、改图、做视频，做完把成品发回聊天。** 你可以在聊天里看进度，也可以打开对应画布，查看参考图、镜头和制作节点。复杂镜头还能先用 3D 白模排站位、试运镜。
 
+从 [OpenGrokBot](https://github.com/Z4YT0N/OpenGrokBot) 出发，我做了一个能随时插话的多 Bot 办公室。接上 [StageDesk 无限画布](https://github.com/chantellemah273-blip/StageDesk)，还可以把聊天里的剧本交给 AI 导演。CrewDesk 是独立项目，与 xAI 无官方关联。
+
 ![CrewDesk 与曜境的联动预告。示例项目展示从聊天需求到 3D 舞台和画布节点的过程](docs/media/studio-preview.gif)
 
-<sub>15 秒概念预告使用模拟网关、曜境白模预演和原创三维样片，展示联动流程。海报和片头是预制示例。本仓库包含 Bot 和[桥接代码](server/minimax-bridge.ts)。曜境、ComfyUI 和模型权重需另行准备。曜境计划单独开源。[联动范围与配置](docs/STUDIO.zh.md)</sub>
+<sub>15 秒概念预告使用模拟网关、曜境白模预演和原创三维样片，展示联动流程。海报和片头是预制示例。本仓库包含 Bot 和[桥接代码](server/minimax-bridge.ts)。曜境、ComfyUI 和模型权重需另行准备。[StageDesk（曜境）已独立开源](https://github.com/chantellemah273-blip/StageDesk)。[联动范围与配置](docs/STUDIO.zh.md)</sub>

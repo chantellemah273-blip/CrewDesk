@@ -2,7 +2,7 @@
 
 [返回首页](../README.zh.md) · [查看 15 秒预告](media/studio-preview.gif)
 
-**本次开放的是 CrewDesk 的 Bot 和媒体桥接代码。** 曜境是配套的本地创作工作台，计划另行开源。当前仓库不包含工作台服务、画布前端、ComfyUI、工作流或模型权重。
+**本次开放的是 CrewDesk 的 Bot 和媒体桥接代码。** [StageDesk（曜境）](https://github.com/chantellemah273-blip/StageDesk) 是独立开源的本地创作工作台。当前仓库不包含工作台服务、画布前端、ComfyUI、工作流或模型权重。
 
 ## 把刚才的电影夜接着做下去
 

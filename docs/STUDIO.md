@@ -4,7 +4,7 @@
 
 [Back to Home](../README.md) · [Watch the 15-second preview](media/studio-preview.gif)
 
-**This release makes CrewDesk's Bot and media bridge code available.** Yaojing is the companion local creative workbench, planned to be open-sourced separately. The current repository does not include the workbench service, canvas frontend, ComfyUI, workflows, or model weights.
+**This release makes CrewDesk's Bot and media bridge code available.** [StageDesk (Yaojing)](https://github.com/chantellemah273-blip/StageDesk) is the separately maintained open-source creative workbench. The current repository does not include the workbench service, canvas frontend, ComfyUI, workflows, or model weights.
 
 ## Rooftop Movie Night
 

@@ -2,6 +2,8 @@
 
 [简体中文](README.zh.md) · [15s studio teaser](docs/media/yaojing-preview.mp4) · [Setup](#setup) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
+Built on [OpenGrokBot](https://github.com/Z4YT0N/OpenGrokBot), CrewDesk lets you keep talking while multiple bots work. Connect the [StageDesk infinite canvas](https://github.com/chantellemah273-blip/StageDesk) to hand a script to an AI director. Independent project, unaffiliated with xAI.
+
 ![CrewDesk jelly avatars. Keep talking while your bots work.](docs/media/banner-en.png)
 
 Ask your assistant to hand a poster headline to a copywriter. While the copywriter works, ask how it's going. Then ask for a group invitation, too. **The same chat stays open, the first job keeps running, and the follow-up can queue behind it.** Click the handoff to see what the two bots said.
@@ -12,7 +14,7 @@ The recording uses the actual UI, orchestrator and queue with scripted model rep
 
 [Watch the one-minute tour](docs/media/crewdesk.mp4) · [English captions](docs/media/crewdesk.srt)
 
-## CrewDesk × Yaojing
+## CrewDesk × StageDesk
 
 **“Turn that headline into a poster. Then make a five-second opener.”**
 
@@ -22,7 +24,7 @@ Connect a separate **Yaojing (曜境)** studio and your bots can create and edit
 
 [15-second teaser with music (MP4)](docs/media/yaojing-preview.mp4) · [How the integration works](docs/STUDIO.md) · [Bridge source](server/minimax-bridge.ts)
 
-**Yaojing is planned as a separate open-source release.** This repository includes CrewDesk and the bridge. The studio, ComfyUI and model weights are separate. The preview uses a mock gateway and pre-rendered artwork. No image or video generation model ran during recording.
+**[StageDesk (Yaojing)](https://github.com/chantellemah273-blip/StageDesk) is available separately.** This repository includes CrewDesk and the bridge. The studio, ComfyUI and model weights are separate. The preview uses a mock gateway and pre-rendered artwork. No image or video generation model ran during recording.
 
 ## Setup
 
